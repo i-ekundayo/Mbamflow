@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* ---------- MbamFlow design tokens (light is the default) ---------- */
+:root {
+  /* Surfaces and text */
+  --background: #f5f7f4;
+  --foreground: #10201a;
+  --surface: #ffffff;
+  --muted: #5b6b63;
+  --line: #d9e0db;
+
+  /* Brand */
+  --forest: #0f3b2e;
+  --forest-2: #164d3c;
+  --gold: #f2b632;
+  --gold-ink: #3a2a00;
+
+  /* Main action (forest in light mode, gold in dark mode) */
+  --primary: #0f3b2e;
+  --primary-foreground: #ffffff;
+
+  /* Feedback */
+  --danger: #c23b30;
+  --danger-bg: #fcecea;
+  --success: #1c7a4f;
+  --success-bg: #e3f3ea;
+
+  /* Currency account cards: background and text color */
+  --usd: #2e8f6a;
+  --usd-ink: #ffffff;
+  --eur: #f2b632;
+  --eur-ink: #3a2a00;
+  --xaf: #efe9d6;
+  --xaf-ink: #2b2a1f;
+  --ngn: #164d3c;
+  --ngn-ink: #ffffff;
+  --gbp: #bfd8e6;
+  --gbp-ink: #10303f;
+  --ghs: #e8a58b;
+  --ghs-ink: #3d1a0c;
+
+  /* Shadow (removed in dark mode) */
+  --card-shadow:
+    0 1px 2px rgba(16, 32, 26, 0.06), 0 8px 24px rgba(16, 32, 26, 0.06);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  --color-forest: var(--forest);
+  --color-forest-2: var(--forest-2);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+
+  --color-usd: var(--usd);
+  --color-usd-ink: var(--usd-ink);
+  --color-eur: var(--eur);
+  --color-eur-ink: var(--eur-ink);
+  --color-xaf: var(--xaf);
+  --color-xaf-ink: var(--xaf-ink);
+  --color-ngn: var(--ngn);
+  --color-ngn-ink: var(--ngn-ink);
+  --color-gbp: var(--gbp);
+  --color-gbp-ink: var(--gbp-ink);
+  --color-ghs: var(--ghs);
+  --color-ghs-ink: var(--ghs-ink);
+
+  /* Fonts: set these variables with next/font in layout.tsx */
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-bricolage);
+
+  /* Shape */
+  --radius-input: 12px;
+  --radius-chip: 16px;
+  --radius-card: 22px;
+
+  --shadow-card: var(--card-shadow);
+}
+
+:root[data-theme="dark"] {
+  --background: #0b1210;
+  --foreground: #eaf1ed;
+  --surface: #121c18;
+  --muted: #98a9a0;
+  --line: #243630;
+
+  --primary: #f2b632;
+  --primary-foreground: #3a2a00;
+
+  --danger: #ff8a7e;
+  --danger-bg: #2a1512;
+  --success: #5fd39a;
+
+  --card-shadow: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
