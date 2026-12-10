@@ -2,7 +2,7 @@
 
 import { useState, useActionState } from "react";
 import Link from "next/link";
-import { loginForm as submitForm } from "@/utils/submitForm";
+import { loginForm as submitForm } from "@/utils/auth/submitForm";
 
 const initialState = {
   error: "",
@@ -17,23 +17,21 @@ const LoginForm = () => {
   );
 
   const togglePassword = (prev: boolean) => {
-    setShowPassword(!prev);
+    setShowPassword(() => !prev);
   };
 
   return (
-    <section className="bg-background flex items-center justify-center px-5">
-      <div className="flex flex-col gap-4 w-100">
+    <section className="flex items-center justify-center px-5">
+      <div className="flex flex-col gap-4 w-120">
         <div className="grid gap-2">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-            Welcome back
-          </h2>
+          <h2 className="text-3xl md:text-4xl font-bold">Welcome back</h2>
           <p className="text-muted">Log in to see your accounts.</p>
         </div>
-        <form action={formAction} className="grid gap-4">
+        <form action={formAction} noValidate className="grid gap-4">
           {/* Error display */}
 
           {/* Form input */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             <label htmlFor="email" className="text-foreground font-semibold">
               Email
             </label>
@@ -42,7 +40,7 @@ const LoginForm = () => {
               name="email"
               defaultValue={state?.formInput?.email}
               type="email"
-              className="px-4 py-3 rounded-input bg-surface border border-line focus:border-foreground"
+              className="px-3.5 py-4 rounded-input bg-surface border border-line focus:border-foreground"
               placeholder="you@example.com"
             />
             <div
@@ -51,20 +49,19 @@ const LoginForm = () => {
               {state?.error?.email}
             </div>
           </div>
-          <div className="flex flex-col gap-2 relative">
+          <div className="flex flex-col gap-1.5 relative">
             <label htmlFor="password" className="text-foreground font-semibold">
               Password
             </label>
             <input
               id="password"
               name="password"
-              defaultValue={state?.formInput?.password}
               type={showPassword ? "text" : "password"}
-              className="px-4 py-3 rounded-input bg-surface border border-line focus:border-foreground"
+              className="px-3.5 py-4 rounded-input bg-surface border border-line focus:border-foreground"
               placeholder="At least 8 characters"
             />
             <p
-              className="absolute bottom-0 right-0 px-4 py-3 font-bold text-muted cursor-pointer"
+              className="absolute bottom-0 right-0 px-3.5 py-4 font-bold text-muted cursor-pointer"
               onClick={() => togglePassword(showPassword)}
             >
               {showPassword ? "Hide" : "Show"}
@@ -81,7 +78,7 @@ const LoginForm = () => {
           <button
             type="submit"
             disabled={isPending}
-            className={`font-bold bg-forest hover:bg-forest-2 hover:scale-[1.01] transition-all duration-250 text-white px-4 py-3 rounded-input hover:cursor-pointer disabled:opacity-70 dark:disabled:opacity-30 `}
+            className={`font-bold bg-forest hover:bg-forest-2 hover:scale-[1.01] transition-all duration-250 text-white px-3.5 py-4 rounded-input hover:cursor-pointer disabled:opacity-70 dark:disabled:opacity-30 `}
           >
             {isPending ? "Logging in" : "Log in"}
           </button>

@@ -1,8 +1,5 @@
-"use client";
-
 import { Logo } from "@/components/brand-visuals";
-import { createAccountCards } from "@/utils/authCards";
-import { div } from "framer-motion/client";
+import { createAccountCards } from "@/utils/auth/authCards";
 
 const LeftPanel = () => {
   return (

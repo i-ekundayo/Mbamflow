@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { loginCards } from "@/utils/authCards";
+import { loginCards } from "@/utils/auth/authCards";
 
 const SecondSlide = () => {
   const slideVariant = {
