@@ -3,10 +3,14 @@
 import { useState, useActionState } from "react";
 import Link from "next/link";
 import { loginForm as submitForm } from "@/utils/auth/submitForm";
+import { FormState } from "@/types/loginTypes";
 
-const initialState = {
-  error: "",
-  input: {},
+const initialState: FormState = {
+  error: {},
+  input: {
+    email: "",
+    password: "",
+  },
 };
 
 const LoginForm = () => {
@@ -38,9 +42,9 @@ const LoginForm = () => {
             <input
               id="email"
               name="email"
-              defaultValue={state?.formInput?.email}
+              defaultValue={state?.input?.email}
               type="email"
-              className="px-3.5 py-4 rounded-input bg-surface border border-line focus:border-foreground"
+              className="px-3.5 py-3 rounded-input bg-surface border border-line focus:border-foreground"
               placeholder="you@example.com"
             />
             <div
@@ -57,11 +61,11 @@ const LoginForm = () => {
               id="password"
               name="password"
               type={showPassword ? "text" : "password"}
-              className="px-3.5 py-4 rounded-input bg-surface border border-line focus:border-foreground"
+              className="px-3.5 py-3 rounded-input bg-surface border border-line focus:border-foreground"
               placeholder="At least 8 characters"
             />
             <p
-              className="absolute bottom-0 right-0 px-3.5 py-4 font-bold text-muted cursor-pointer"
+              className="absolute bottom-0 right-0 px-3.5 py-3 font-bold text-muted cursor-pointer"
               onClick={() => togglePassword(showPassword)}
             >
               {showPassword ? "Hide" : "Show"}

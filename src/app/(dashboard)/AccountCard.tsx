@@ -1,0 +1,43 @@
+import { ChevronRight, Copy } from "lucide-react";
+
+type CardProp = {
+  card: {
+    name: string;
+    currency: string;
+    amount: string;
+    accountNumber: string;
+    color: string;
+  };
+};
+
+const AccountCard = ({ card }: CardProp) => {
+  return (
+    <div
+      className={`rounded-card p-5 min-h-44 flex flex-col justify-between bg-linear-155 from-0% to-55% shadow-card hover:-translate-y-0.75 transition-transform duration-200 cursor-pointer ${card.color}`}
+    >
+      <div className="flex justify-between items-center">
+        <div className="flex items-center gap-2.5">
+          <div className="text-sm font-extrabold rounded-full bg-black/14 px-2.5 py-0.75">
+            {card.name}
+          </div>
+          <p className=" font-semibold opacity-85">{card.currency}</p>
+        </div>
+        <ChevronRight size={20} className="opacity-70" />
+      </div>
+
+      <h1 className="text-[2rem] font-extrabold wrap-anywhere tracking-[-0.025] leading-[1.1]">
+        {card.amount}
+      </h1>
+
+      <div className="flex justify-between items-center font-semibold opacity-85">
+        <p>{card.accountNumber}</p>
+        <button className="flex items-center gap-1.5 bg-black/14 rounded-lg px-2.5 py-1.25 z-2 cursor-pointer text-sm hover:bg-black/20">
+          <Copy size={15} />
+          <p>Copy</p>
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default AccountCard;

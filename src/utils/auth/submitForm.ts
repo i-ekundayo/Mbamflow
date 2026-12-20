@@ -1,11 +1,7 @@
 import { redirect } from "next/navigation";
 import z from "zod";
 import { FormState as CreateAccountFormState } from "@/types/createAccountTypes";
-
-export type FormState = {
-  error: string;
-  formInput: { email: string; password: string };
-};
+import { FormState } from "@/types/loginTypes";
 
 // Login Form
 export const loginForm = async (prevState: FormState, formData: FormData) => {
@@ -36,10 +32,14 @@ export const loginForm = async (prevState: FormState, formData: FormData) => {
   if (!result.success) {
     return {
       error: result.error.flatten().fieldErrors,
-      formInput,
+      input: formInput,
     };
   } else {
     console.log(formInput.email, formInput.password);
+    return {
+      error: {},
+      input: result.data,
+    };
     // redirect("/create-account");
   }
 };
@@ -104,6 +104,7 @@ export const createAccountForm = (
   console.log("submitted");
   console.log(result.data);
   return {
-    success: true,
+    error: {},
+    input: formInput,
   };
 };

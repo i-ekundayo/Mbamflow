@@ -11,7 +11,17 @@ type ActiveForm = "Form1" | "Form2";
 
 const initialState: FormState = {
   error: {},
-  input: {},
+  input: {
+    firstName: "",
+    lastName: "",
+    phoneNumber: "",
+    dob: "",
+    gender: "",
+    email: "",
+    tag: "",
+    password: "",
+    confirmPassword: "",
+  },
 };
 
 const CreateAccountForm = () => {
@@ -116,7 +126,7 @@ const CreateAccountForm = () => {
                   type="text"
                   name="firstName"
                   id="fn"
-                  className="border border-line bg-surface rounded-input px-3.5 py-4"
+                  className="border border-line bg-surface rounded-input px-3.5 py-3"
                   defaultValue={String(state.input?.firstName ?? "")}
                 />
                 <div
@@ -133,7 +143,7 @@ const CreateAccountForm = () => {
                   type="text"
                   name="lastName"
                   id="ln"
-                  className="border border-line bg-surface rounded-input px-3.5 py-4"
+                  className="border border-line bg-surface rounded-input px-3.5 py-3"
                   defaultValue={String(state.input?.lastName ?? "")}
                 />
                 <div
@@ -151,7 +161,7 @@ const CreateAccountForm = () => {
                 type="tel"
                 name="phoneNumber"
                 id="pn"
-                className="border border-line bg-surface rounded-input px-3.5 py-4 appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 [&::-webkit-outer-spin-button]:m-0"
+                className="border border-line bg-surface rounded-input px-3.5 py-3 appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 [&::-webkit-outer-spin-button]:m-0"
                 placeholder="+237 600 000 000"
                 defaultValue={String(state.input?.phoneNumber ?? "")}
               />
@@ -169,7 +179,7 @@ const CreateAccountForm = () => {
                 type="date"
                 name="dob"
                 id="dob"
-                className="border border-line bg-surface rounded-input px-3.5 py-4"
+                className="border border-line bg-surface rounded-input px-3.5 py-3"
                 defaultValue={String(state.input?.dob ?? "")}
               />
               <div
@@ -192,7 +202,7 @@ const CreateAccountForm = () => {
                         state.input?.gender === gender.toLowerCase()
                       }
                     />
-                    <span className="block rounded-input border border-line px-3.5 py-4 transition-colors peer-checked:border-2 peer-checked:border-forest peer-checked:bg-forest/9 text-center shadow-card box-border">
+                    <span className="block rounded-input border border-line px-3.5 py-3 transition-colors peer-checked:border-2 peer-checked:border-forest peer-checked:bg-forest/9 text-center shadow-card box-border">
                       {gender}
                     </span>
                   </label>
@@ -215,7 +225,7 @@ const CreateAccountForm = () => {
                 type="email"
                 name="email"
                 id="email"
-                className="border border-line bg-surface rounded-input px-3.5 py-4"
+                className="border border-line bg-surface rounded-input px-3.5 py-3"
                 placeholder="you@example.com"
                 defaultValue={String(state.input?.email ?? "")}
               />
@@ -234,7 +244,7 @@ const CreateAccountForm = () => {
                 type="text"
                 name="tag"
                 id="tag"
-                className="border border-line bg-surface rounded-input px-3.5 py-4"
+                className="border border-line bg-surface rounded-input px-3.5 py-3"
                 placeholder="@prince"
                 defaultValue={String(state.input?.tag ?? "")}
               />
@@ -257,11 +267,11 @@ const CreateAccountForm = () => {
                 id="password"
                 name="password"
                 type={showPassword ? "text" : "password"}
-                className="px-3.5 py-4 rounded-input bg-surface border border-line focus:border-foreground"
+                className="px-3.5 py-3 rounded-input bg-surface border border-line focus:border-foreground"
                 placeholder="At least 8 characters"
               />
               <p
-                className="absolute bottom-0 right-0 px-3.5 py-4 font-bold text-muted cursor-pointer"
+                className="absolute bottom-0 right-0 px-3.5 py-3 font-bold text-muted cursor-pointer"
                 onClick={() => togglePassword(showPassword, "password")}
               >
                 {showPassword ? "Hide" : "Show"}
@@ -284,11 +294,11 @@ const CreateAccountForm = () => {
                 id="password"
                 name="confirmPassword"
                 type={showConfirmPassword ? "text" : "password"}
-                className="px-3.5 py-4 rounded-input bg-surface border border-line focus:border-foreground"
+                className="px-3.5 py-3 rounded-input bg-surface border border-line focus:border-foreground"
                 placeholder="At least 8 characters"
               />
               <p
-                className="absolute bottom-0 right-0 px-3.5 py-4 font-bold text-muted cursor-pointer"
+                className="absolute bottom-0 right-0 px-3.5 py-3 font-bold text-muted cursor-pointer"
                 onClick={() =>
                   togglePassword(showConfirmPassword, "confirmPassword")
                 }
@@ -335,7 +345,7 @@ const CreateAccountForm = () => {
         <p className="text-muted text-center">
           Already have an account?{" "}
           <span className="underline text-foreground font-semibold">
-            <Link href={"/"}>Log in</Link>
+            <Link href={"/login"}>Log in</Link>
           </span>
         </p>
       </div>
