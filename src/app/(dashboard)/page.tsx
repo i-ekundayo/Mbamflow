@@ -1,31 +1,48 @@
 import AccountCard from "./AccountCard";
+import Notifications from "./Notifications";
 import { Plus } from "lucide-react";
 import { accountCards } from "@/utils/dashboard/accountCards";
-import { liveRateCards } from "@/utils/dashboard/liveRateCards";
-import Link from "next/link";
 import LiveRateCard from "./LiveRateCard";
+import { getCurrentDate } from "@/utils/dashboard/currentDate";
 
 const Home = () => {
+  const today = getCurrentDate();
+
   return (
-    <main className="h-full flex-1 overflow-y-auto p-[clamp(1.25rem,4vw,3.5rem)] flex flex-col gap-10">
+    <main className="h-full flex-1 overflow-y-auto p-[calc(32px+env(safe-area-inset-top,0px))_32px_calc(104px+env(safe-area-inset-bottom,0px))] flex flex-col gap-10">
       <div className="flex justify-between items-center">
         <div className="flex flex-col gap-0.5">
-          <small className="text-muted font-medium">@prince</small>
+          <small className="text-muted font-medium">{today}</small>
           <h1 className="font-extrabold text-[clamp(1.75rem,3.4vw,2.375rem)] tracking-tight leading-[1.1]">
             Good morning, Prince
           </h1>
         </div>
-        <div className="size-11.5 rounded-full bg-gold text-gold-ink grid place-items-center font-extrabold">
-          <h2>PN</h2>
+        <div className="flex items-center gap-3.5">
+          <Notifications />
+
+          <div className="hidden md:flex flex-col justify-between text-right">
+            <b className="font-semibold">Prince Ngwa</b>
+            <small className="text-muted">@prince</small>
+          </div>
+          <div className="size-11.5 rounded-full bg-gold text-gold-ink grid place-items-center font-extrabold">
+            <h2>PN</h2>
+          </div>
         </div>
       </div>
 
       {/* Your Accounts */}
       <div className="grid grid-cols-1 gap-4">
         <div className="flex justify-between items-center gap-2">
-          <h3 className="text-[22px] font-extrabold tracking-[-0.02em]">
-            Your accounts
-          </h3>
+          <div>
+            <h3 className="text-[22px] font-extrabold tracking-[-0.02em]">
+              Your accounts
+            </h3>
+            <p className="text-muted text-[15px] max-w-[60ch] mt-1">
+              Your balance in each currency you hold. Select an account to see
+              its details and transactions.
+            </p>
+          </div>
+
           <button className="inline-flex gap-2 items-center justify-center h-11.5 px-5 bg-primary rounded-input text-primary-foreground cursor-pointer font-semibold hover:scale-[1.01] transition-all duration-250">
             <Plus /> Open account
           </button>
@@ -66,21 +83,23 @@ const Home = () => {
       </div>
 
       {/* Live Rates */}
-      <div className="grid grid-cols-1 gap-4">
-        <div className="flex justify-between items-center gap-2">
-          <h3 className="text-[22px] font-extrabold tracking-[-0.02em]">
-            Live rates
-          </h3>
-          <Link href="" className="underline font-semibold">
-            See all rates
-          </Link>
-        </div>
+      <div className="grid lg:grid-cols-3 gap-7">
+        {/* Rate trends */}
+        <section className="lg:col-span-2 grid gap-4.5">
+          <div className="flex flex-col gap-1">
+            <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">
+              Rate trends
+            </h2>
+            <p className="text-muted text-[15px]">
+              See how each currency has moved against the US dollar. Pick a
+              period or tap a currency to show or hide its line.
+            </p>
+          </div>
+          <div className="bg-surface border border-line rounded-card p-5 shadow-card"></div>
+        </section>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3">
-          {liveRateCards.map((card) => (
-            <LiveRateCard key={card.currency} card={card} />
-          ))}
-        </div>
+        {/* Live rates */}
+        <LiveRateCard />
       </div>
     </main>
   );
