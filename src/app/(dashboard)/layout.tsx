@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import Providers from "../providers";
 import ThemeProvider from "@/components/theme-provider";
 import "../globals.css";
 import Sidebar from "@/components/Sidebar";
@@ -21,10 +22,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${figtree.variable} ${bricolage.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full grid grid-cols-1 md:grid-cols-[248px_1fr]">
+      <body className="h-full grid grid-cols-1 md:grid-cols-[248px_1fr]">
         <Sidebar />
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <Providers>{children}</Providers>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -40,7 +40,7 @@ const Sidebar = () => {
       )}
 
       <aside
-        className={`${isMenuOpen ? "translate-x-0" : "-translate-x-full"} bg-forest px-4.5 py-7 flex flex-col gap-7 fixed inset-y-0 left-0 md:sticky md:translate-x-0 z-50 duration-300`}
+        className={`${isMenuOpen ? "translate-x-0" : "-translate-x-full"} bg-forest px-4.5 py-7 flex flex-col gap-7 fixed inset-y-0 left-0 md:sticky md:translate-x-0 z-50 duration-300 overflow-auto scrollbar-none`}
       >
         <Logo className="text-white flex items-center" />
         <nav className="grid gap-1 text-[#CFE1D8]">

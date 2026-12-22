@@ -5,6 +5,7 @@ import { accountCards } from "@/utils/dashboard/accountCards";
 import LiveRateCard from "./LiveRateCard";
 import { getCurrentDate } from "@/utils/dashboard/currentDate";
 import { getCurrentTime } from "@/utils/dashboard/currentTime";
+import { RatesSection } from "./RatesSection";
 
 const Home = () => {
   const today = getCurrentDate();
@@ -85,8 +86,8 @@ const Home = () => {
       </div>
 
       {/* Live Rates */}
-      <div className="grid lg:grid-cols-3 gap-7">
-        {/* Rate trends */}
+      {/* <div className="grid lg:grid-cols-3 gap-7">
+        // Rate trends
         <section className="lg:col-span-2 grid gap-4.5">
           <div className="flex flex-col gap-1">
             <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">
@@ -100,9 +101,10 @@ const Home = () => {
           <div className="bg-surface border border-line rounded-card p-5 shadow-card"></div>
         </section>
 
-        {/* Live rates */}
+        // Live rates
         <LiveRateCard />
-      </div>
+      </div> */}
+      <RatesSection />
     </main>
   );
 };
