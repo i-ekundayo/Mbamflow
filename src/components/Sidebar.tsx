@@ -40,7 +40,7 @@ const Sidebar = () => {
       )}
 
       <aside
-        className={`${isMenuOpen ? "translate-x-0" : "-translate-x-full"} w-65 bg-forest px-4.5 py-7 flex flex-col gap-7 fixed inset-y-0 left-0 md:sticky md:translate-x-0 z-50 duration-300`}
+        className={`${isMenuOpen ? "translate-x-0" : "-translate-x-full"} bg-forest px-4.5 py-7 flex flex-col gap-7 fixed inset-y-0 left-0 md:sticky md:translate-x-0 z-50 duration-300`}
       >
         <Logo className="text-white flex items-center" />
         <nav className="grid gap-1 text-[#CFE1D8]">
@@ -68,7 +68,7 @@ const Sidebar = () => {
         </button>
       </aside>
 
-      <div className="block md:hidden py-[clamp(1.25rem,4vw,3.5rem)] pl-[clamp(1.25rem,4vw,3.5rem)]">
+      <div className="block md:hidden pt-[clamp(1.25rem,4vw,3.5rem)] pl-[clamp(1.25rem,4vw,3.5rem)]">
         <button className="cursor-pointer" onClick={() => setIsMenuOpen(true)}>
           <TextAlignJustify />
         </button>

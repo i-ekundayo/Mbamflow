@@ -37,7 +37,7 @@ const Notifications = () => {
         <span className="absolute bg-danger rounded-full size-2.5 border-2 border-surface top-2.5"></span>
       </button>
       {showNotifications && (
-        <div className="absolute right-0 top-14 w-[min(370px,calc(100vw-40px))] bg-surface border border-line rounded-[18px] shadow-card z-30">
+        <div className="absolute top-14 -right-15 min-[490px]:right-0 w-[min(370px,calc(100vw-40px))] bg-surface border border-line rounded-[18px] shadow-card z-30">
           <div className="flex justify-between px-4 py-3.5 items-center border-b border-line">
             <b>Notifications</b>
             <button className="font-semibold underline cursor-pointer text-[13.5px]">

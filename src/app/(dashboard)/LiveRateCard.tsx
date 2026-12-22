@@ -15,6 +15,7 @@ const LiveRateCard = () => {
 
     return () => clearInterval(interval);
   }, []);
+
   return (
     <section className="grid grid-cols-1 gap-4.5">
       <div className="flex flex-col gap-1">
@@ -60,7 +61,7 @@ const LiveRateCard = () => {
         <div className="flex flex-col gap-3 flex-wrap mt-3.5">
           <p className="flex gap-2 items-center text-muted text-[13.5px]">
             <span className="size-2.25 rounded-full bg-up animate-[pulse_1.8s_ease-in-out_infinite]"></span>
-            <span>Rates taken at {updatedTime} UTC</span>
+            <span>Rates taken at {updatedTime.time} UTC</span>
           </p>
           <Link
             href={""}

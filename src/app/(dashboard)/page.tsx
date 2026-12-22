@@ -4,9 +4,11 @@ import { Plus } from "lucide-react";
 import { accountCards } from "@/utils/dashboard/accountCards";
 import LiveRateCard from "./LiveRateCard";
 import { getCurrentDate } from "@/utils/dashboard/currentDate";
+import { getCurrentTime } from "@/utils/dashboard/currentTime";
 
 const Home = () => {
   const today = getCurrentDate();
+  const greeting = getCurrentTime();
 
   return (
     <main className="h-full flex-1 overflow-y-auto p-[calc(32px+env(safe-area-inset-top,0px))_32px_calc(104px+env(safe-area-inset-bottom,0px))] flex flex-col gap-10">
@@ -14,7 +16,7 @@ const Home = () => {
         <div className="flex flex-col gap-0.5">
           <small className="text-muted font-medium">{today}</small>
           <h1 className="font-extrabold text-[clamp(1.75rem,3.4vw,2.375rem)] tracking-tight leading-[1.1]">
-            Good morning, Prince
+            {greeting.greeting}, Prince
           </h1>
         </div>
         <div className="flex items-center gap-3.5">
@@ -43,9 +45,9 @@ const Home = () => {
             </p>
           </div>
 
-          <button className="inline-flex gap-2 items-center justify-center h-11.5 px-5 bg-primary rounded-input text-primary-foreground cursor-pointer font-semibold hover:scale-[1.01] transition-all duration-250">
+          {/* <button className="inline-flex gap-2 items-center justify-center h-11.5 px-5 bg-primary rounded-input text-primary-foreground cursor-pointer font-semibold hover:scale-[1.01] transition-all duration-250">
             <Plus /> Open account
-          </button>
+          </button> */}
         </div>
 
         {/* No Accounts */}

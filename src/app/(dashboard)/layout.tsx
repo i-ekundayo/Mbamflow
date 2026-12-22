@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${figtree.variable} ${bricolage.variable} h-full antialiased`}
     >
-      <body className="h-full flex">
+      <body className="min-h-full grid grid-cols-1 md:grid-cols-[248px_1fr]">
         <Sidebar />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
