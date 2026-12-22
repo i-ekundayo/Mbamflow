@@ -106,7 +106,7 @@ export function TrendChart({
   hidden?: Record<string, boolean>;
 }) {
   return (
-    <div className="h-[300px] w-full">
+    <div className="h-75 w-full">
       {" "}
       {/* ResponsiveContainer needs a parent with a height */}
       <ResponsiveContainer width="100%" height="100%">

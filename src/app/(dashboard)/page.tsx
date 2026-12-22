@@ -2,7 +2,6 @@ import AccountCard from "./AccountCard";
 import Notifications from "./Notifications";
 import { Plus } from "lucide-react";
 import { accountCards } from "@/utils/dashboard/accountCards";
-import LiveRateCard from "./LiveRateCard";
 import { getCurrentDate } from "@/utils/dashboard/currentDate";
 import { getCurrentTime } from "@/utils/dashboard/currentTime";
 import { RatesSection } from "./RatesSection";
@@ -37,10 +36,10 @@ const Home = () => {
       <div className="grid grid-cols-1 gap-4">
         <div className="flex justify-between items-center gap-2">
           <div>
-            <h3 className="text-[22px] font-extrabold tracking-[-0.02em]">
+            <h3 className="text-xl font-extrabold tracking-[-0.02em]">
               Your accounts
             </h3>
-            <p className="text-muted text-[15px] max-w-[60ch] mt-1">
+            <p className="text-muted max-w-[60ch] mt-1">
               Your balance in each currency you hold. Select an account to see
               its details and transactions.
             </p>
