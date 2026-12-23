@@ -39,13 +39,11 @@
   --ghs: #e8a58b;
   --ghs-ink: #3d1a0c;
 
-  --l-eur: #d99200;
-  --l-xaf: #2f6fde;
-  --l-ngn: #14966a;
-  --l-gbp: #8a5ce0;
-  --l-ghs: #e5493a;
-  --up: #1c7a4f;
-  --down: #c23b30;
+  --chart-eur: #d99200;
+  --chart-xaf: #2f6fde;
+  --chart-ngn: #14966a;
+  --chart-gbp: #8a5ce0;
+  --chart-ghs: #e5493a;
 
   /* Shadow (removed in dark mode) */
   --card-shadow:
@@ -85,13 +83,11 @@
   --color-ghs: var(--ghs);
   --color-ghs-ink: var(--ghs-ink);
 
-  --color-l-eur: var(--l-eur);
-  --color-l-xaf: var(--l-xaf);
-  --color-l-ngn: var(--l-ngn);
-  --color-l-gbp: var(--l-gbp);
-  --color-l-ghs: var(--l-ghs);
-  --color-up: var(--up);
-  --color-down: var(--down);
+  --color-chart-eur: var(--chart-eur);
+  --color-chart-xaf: var(--chart-xaf);
+  --color-chart-ngn: var(--chart-ngn);
+  --color-chart-gbp: var(--chart-gbp);
+  --color-chart-ghs: var(--chart-ghs);
 
   /* Fonts: set these variables with next/font in layout.tsx */
   --font-sans: var(--font-figtree);
@@ -118,6 +114,12 @@
   --danger: #ff8a7e;
   --danger-bg: #2a1512;
   --success: #5fd39a;
+
+  --chart-eur: #ffc23d;
+  --chart-xaf: #6aa0ff;
+  --chart-ngn: #3dd6a0;
+  --chart-gbp: #b79cff;
+  --chart-ghs: #ff7a6b;
 
   --card-shadow: none;
 }

@@ -1,10 +1,9 @@
-import AccountCard from "./AccountCard";
 import Notifications from "./Notifications";
 import { Plus } from "lucide-react";
-import { accountCards } from "@/utils/dashboard/accountCards";
 import { getCurrentDate } from "@/utils/dashboard/currentDate";
 import { getCurrentTime } from "@/utils/dashboard/currentTime";
 import { RatesSection } from "./RatesSection";
+import AccountCards from "./AccountCards";
 
 const Home = () => {
   const today = getCurrentDate();
@@ -67,21 +66,7 @@ const Home = () => {
         </div>
 
         {/* Account Cards */}
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-4">
-          {accountCards.map((card) => (
-            <AccountCard key={card.name} card={card} />
-          ))}
-
-          <button className="border-2 border-line border-dashed bg-transparent text-center flex flex-col items-center justify-center gap-2 cursor-pointer rounded-card p-5 min-h-44 hover:border-[#243630] transition-transform group">
-            <span className="size-11 rounded-full bg-surface border border-line grid place-items-center">
-              <Plus />
-            </span>
-            <b>Open another account</b>
-            <small className="text-muted dark:group-hover:text-foreground">
-              Each new account starts with 1,000.
-            </small>
-          </button>
-        </div>
+        <AccountCards />
       </div>
 
       {/* Live Rates */}
