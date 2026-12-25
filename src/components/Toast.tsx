@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle, AlertCircle, AlertTriangle, X } from "lucide-react";
-import { motion, AnimatePresence, easeInOut } from "framer-motion";
+import { motion, easeInOut } from "framer-motion";
 
 type ToastProps = {
   message: string;
@@ -44,24 +44,22 @@ const Toast = ({ message, type, onClose }: ToastProps) => {
   };
 
   return (
-    <AnimatePresence>
-      <motion.div
-        layout
-        variants={ToastVariant}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        className="z-100 flex items-center gap-3 rounded-xl bg-foreground text-background p-4 shadow-card"
-      >
-        <Icon className={styles[type].color} size={22} />
+    <motion.div
+      layout
+      variants={ToastVariant}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+      className="z-100 flex items-center gap-3 rounded-xl bg-foreground text-background p-4 shadow-card"
+    >
+      <Icon className={styles[type].color} size={22} />
 
-        <p className="text-sm font-medium">{message}</p>
+      <p className="text-sm font-medium">{message}</p>
 
-        <button onClick={onClose} aria-label="Close notification">
-          <X size={18} />
-        </button>
-      </motion.div>
-    </AnimatePresence>
+      <button onClick={onClose} aria-label="Close notification">
+        <X size={18} />
+      </button>
+    </motion.div>
   );
 };
 

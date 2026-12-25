@@ -21,7 +21,7 @@ const AccountCard = ({ card, showToast }: CardProp) => {
   return (
     <>
       <div
-        className={`rounded-card p-5 min-h-44 flex flex-col justify-between bg-linear-155 from-0% to-55% shadow-card hover:-translate-y-0.75 transition-transform duration-200 cursor-pointer ${card.color}`}
+        className={`rounded-card p-5 min-h-47.5 flex flex-col justify-between bg-linear-155 from-0% to-55% shadow-card hover:-translate-y-0.75 transition-transform duration-200 cursor-pointer ${card.color} text-left`}
       >
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2.5">

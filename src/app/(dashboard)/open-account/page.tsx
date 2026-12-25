@@ -5,7 +5,7 @@ import SelectedCurrency from "./SelectedCurrency";
 
 const OpenAccount = () => {
   return (
-    <main className="p-[28px_clamp(20px,4vw,56px)_56px] w-full min-w-0 overflow-y-auto">
+    <main className="p-[28px_clamp(20px,4vw,56px)_56px] w-full min-w-0 h-full overflow-y-auto">
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 text-muted font-semibold mb-3.5 hover:text-foreground"

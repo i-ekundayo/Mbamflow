@@ -25,7 +25,7 @@ const LoginForm = () => {
   };
 
   return (
-    <section className="flex items-center justify-center px-5">
+    <section className="flex items-center justify-center p-10">
       <div className="flex flex-col gap-4 w-120">
         <div className="grid gap-2">
           <h2 className="text-3xl md:text-4xl font-bold">Welcome back</h2>
