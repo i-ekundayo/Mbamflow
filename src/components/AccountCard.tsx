@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { ChevronRight, Copy } from "lucide-react";
 
 type CardProp = {
@@ -18,10 +19,21 @@ type CardProp = {
 };
 
 const AccountCard = ({ card, showToast }: CardProp) => {
+  const pathname = usePathname();
+  let clickableCard;
+
+  if (
+    pathname.includes("/open-account") ||
+    pathname.includes("/account-details")
+  ) {
+    clickableCard = false;
+  } else {
+    clickableCard = true;
+  }
   return (
     <>
       <div
-        className={`rounded-card p-5 min-h-47.5 flex flex-col justify-between bg-linear-155 from-0% to-55% shadow-card hover:-translate-y-0.75 transition-transform duration-200 cursor-pointer ${card.color} text-left`}
+        className={`rounded-card p-5 min-h-47.5 flex flex-col justify-between bg-linear-155 from-0% to-55% shadow-card hover:-translate-y-0.75 transition-transform duration-200 ${clickableCard ? "cursor-pointer" : ""} ${card.color} text-left`}
       >
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2.5">
@@ -30,7 +42,7 @@ const AccountCard = ({ card, showToast }: CardProp) => {
             </div>
             <p className=" font-semibold opacity-85">{card.currency}</p>
           </div>
-          <ChevronRight size={20} className="opacity-70" />
+          {clickableCard && <ChevronRight size={20} className="opacity-70" />}
         </div>
 
         <h1 className="text-[2rem] font-extrabold wrap-anywhere tracking-[-0.025] leading-[1.1]">
@@ -40,7 +52,10 @@ const AccountCard = ({ card, showToast }: CardProp) => {
         <div className="flex justify-between items-center font-semibold opacity-85">
           <p>{card.accountNumber}</p>
           <button
-            onClick={async () => {
+            onClick={async (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+
               try {
                 await navigator.clipboard.writeText(card.accountNumber);
 

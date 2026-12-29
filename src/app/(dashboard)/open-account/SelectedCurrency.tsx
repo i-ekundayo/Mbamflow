@@ -97,7 +97,9 @@ const SelectedCurrency = () => {
         <button
           className={`flex items-center justify-center gap-2.5 w-full h-13 px-5 bg-forest text-white font-semibold rounded-input ${selectedCurrency ? "cursor-pointer" : "cursor-not-allowed opacity-50"}`}
           disabled={!selectedCurrency}
-          onClick={() => redirect(`/account-success/${selectedCurrency?.name}`)}
+          onClick={() =>
+            redirect(`/open-account/account-success/${selectedCurrency?.name}`)
+          }
         >
           {pending && (
             <span className="opacity-0 size-4.5 rounded-full border-2 border-[#ffffff66] border-t-white animate-spin duration-70"></span>

@@ -24,6 +24,7 @@
   --danger-bg: #fcecea;
   --success: #1c7a4f;
   --success-bg: #e3f3ea;
+  --warn: #9a6400;
 
   /* Currency account cards: background and text color */
   --usd: #2e8f6a;
@@ -69,6 +70,7 @@
   --color-danger-bg: var(--danger-bg);
   --color-success: var(--success);
   --color-success-bg: var(--success-bg);
+  --color-warn: var(--warn);
 
   --color-usd: var(--usd);
   --color-usd-ink: var(--usd-ink);
@@ -114,6 +116,7 @@
   --danger: #ff8a7e;
   --danger-bg: #2a1512;
   --success: #5fd39a;
+  --warn: #f2b632;
 
   --chart-eur: #ffc23d;
   --chart-xaf: #6aa0ff;

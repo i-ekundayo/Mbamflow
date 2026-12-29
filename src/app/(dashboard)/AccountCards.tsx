@@ -32,11 +32,9 @@ const AccountCards = () => {
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-4">
         {accountCards.map((card) => (
-          <AccountCard
-            key={card.accountNumber}
-            card={card}
-            showToast={showToast}
-          />
+          <Link href={`/account-details/${card.name}`} key={card.accountNumber}>
+            <AccountCard card={card} showToast={showToast} />
+          </Link>
         ))}
 
         <Link

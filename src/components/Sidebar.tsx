@@ -28,7 +28,10 @@ const Sidebar = () => {
     };
   }, []);
 
-  if (pathname === "/open-account") {
+  if (
+    pathname.includes("/open-account") ||
+    pathname.includes("/account-details")
+  ) {
     pathname = "/";
   }
   return (
@@ -49,7 +52,6 @@ const Sidebar = () => {
         <nav className="grid gap-1 text-[#CFE1D8]">
           {navItems.map((navItem) => {
             const Icon = navItem.icon;
-            console.log(pathname);
 
             const isActive =
               pathname === navItem.href ||

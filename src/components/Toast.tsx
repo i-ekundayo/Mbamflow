@@ -54,7 +54,7 @@ const Toast = ({ message, type, onClose }: ToastProps) => {
     >
       <Icon className={styles[type].color} size={22} />
 
-      <p className="text-sm font-medium">{message}</p>
+      <p className="text-sm font-medium text-center">{message}</p>
 
       <button onClick={onClose} aria-label="Close notification">
         <X size={18} />
